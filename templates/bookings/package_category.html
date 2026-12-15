@@ -1,0 +1,391 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ category_name }} - Gowrinanda Tours & Travels</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #172554;
+    background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+.header {
+    background: #172554;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+/* SECTION HEADING */
+.section-heading {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color:black;
+    font-size: 14px;
+}
+
+/* PACKAGE GRID */
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 250px));
+    justify-content: center;
+    gap: 25px;
+}
+
+/* SQUARE PACKAGE CARD */
+.package-card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.13);
+}
+
+/* PACKAGE IMAGE */
+.package-image {
+    width: 100%;
+    height: 45%;
+    flex-shrink: 0;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.package-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* PACKAGE DETAILS */
+.package-details {
+    padding: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.package-details h3 {
+    font-size: 16px;
+    color: #172554;
+    margin-bottom: 9px;
+    line-height: 1.3;
+    display: -webkit-box;
+    /* webkit-line-clamp: 2; */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* PACKAGE INFORMATION */
+.package-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    color: #475569;
+    font-size: 12px;
+}
+
+.package-info i {
+    color: #2563eb;
+    width: 15px;
+    flex-shrink: 0;
+}
+
+/* PACKAGE PRICE */
+.package-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0f766e;
+    margin: 7px 0;
+}
+
+.package-price small {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: normal;
+}
+
+/* BOOK BUTTON */
+.book-btn {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 9px;
+    background: #172554;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    background: #2563eb;
+}
+
+/* NO PACKAGES */
+.no-packages {
+    background: white;
+    text-align: center;
+    padding: 55px 20px;
+    border-radius: 12px;
+    color: #64748b;
+    grid-column: 1 / -1;
+}
+
+.no-packages i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #94a3b8;
+}
+
+.no-packages h3 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+/* BACK BUTTON */
+.bottom-section {
+    text-align: center;
+    margin: 45px 0 30px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #2563eb;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .package-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 230px));
+        gap: 18px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .package-card {
+        aspect-ratio: 0.88 / 1;
+    }
+
+    .package-details {
+        padding: 9px;
+    }
+
+    .package-details h3 {
+        font-size: 13px;
+    }
+
+    .package-info {
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .package-price {
+        font-size: 15px;
+    }
+
+    .book-btn {
+        font-size: 11px;
+        padding: 8px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>{{ category_name }}</h1>
+    <p>Explore Our Tour Packages</p>
+</div>
+
+<div class="container">
+
+    <!-- SECTION HEADING -->
+    <div class="section-heading">
+        <h2>Available Packages</h2>
+        <p>Choose your preferred package and book your journey.</p>
+    </div>
+
+    <!-- PACKAGE GRID -->
+    <div class="package-grid">
+
+        {% for package in packages %}
+
+        <div class="package-card">
+
+            <!-- PACKAGE IMAGE -->
+            <div class="package-image">
+
+                {% with package.images.first as package_image %}
+
+                    {% if package_image and package_image.image %}
+                        <img src="{{ package_image.image.url }}"
+                             alt="{{ package.package_name }}">
+
+                    {% elif package_image and package_image.image_url %}
+                        <img src="{{ package_image.image_url }}"
+                             alt="{{ package.package_name }}">
+
+                    {% else %}
+                        <img src="{% static 'images/default-package.jpg' %}"
+                             alt="Tour Package">
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+            <!-- PACKAGE DETAILS -->
+            <div class="package-details">
+
+                <h3>{{ package.package_name }}</h3>
+
+                <div class="package-info">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Code: {{ package.package_code }}</span>
+                </div>
+
+                <div class="package-info">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>{{ package.duration }}</span>
+                </div>
+
+                <div class="package-price">
+                    ₹{{ package.package_cost }}
+                    <small>/ Person</small>
+                </div>
+
+                <!-- BOOK NOW -->
+                <a href="{% url 'create_booking' %}?package_code={{ package.package_code|urlencode }}"
+                   class="book-btn">
+
+                    <i class="fa-solid fa-ticket"></i>
+                    BOOK NOW
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <!-- NO PACKAGES -->
+        <div class="no-packages">
+
+            <i class="fa-solid fa-suitcase-rolling"></i>
+
+            <h3>No Packages Available</h3>
+
+            <p>Currently there are no packages in this category.</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- BACK TO DASHBOARD -->
+    <div class="bottom-section">
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

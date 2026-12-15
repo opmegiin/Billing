@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ page_title }}</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg") center/cover fixed;
+    padding: 25px;
+    color: #172554;
+}
+
+.container {
+    max-width: 750px;
+    margin: 35px auto;
+    background: rgba(255,255,255,.96);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: #172554;
+}
+
+h3 {
+    margin: 22px 0 15px;
+    font-size: 17px;
+    color: #172554;
+}
+
+.field {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #172554;
+}
+
+.field input,
+.field select,
+.field textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    color: #172554;
+    background: white;
+    outline: none;
+}
+
+.field textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.field select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23172554' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+.generated-code {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.errorlist {
+    color: #dc2626;
+    margin: 7px 0;
+    list-style: none;
+    font-size: 13px;
+}
+
+.message {
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.message.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* IMAGE UPLOAD AREA */
+
+.image-upload-area {
+    border: 2px dashed #93c5fd;
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 28px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.image-upload-area:hover,
+.image-upload-area.dragover {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.image-upload-area i {
+    font-size: 35px;
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.image-upload-area p {
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.image-upload-area small {
+    color: #64748b;
+}
+
+.upload-button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#image_files {
+    display: none;
+}
+
+/* IMAGE PREVIEW */
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.image-card {
+    position: relative;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    overflow: hidden;
+    background: white;
+}
+
+.image-card img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-card .image-name {
+    padding: 7px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.remove-image {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 27px;
+    height: 27px;
+    cursor: pointer;
+}
+
+.existing-image {
+    padding: 8px;
+}
+
+.existing-image label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-top: 7px;
+    cursor: pointer;
+}
+
+.image-hint {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.btn {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.btn:hover {
+    opacity: .85;
+    transform: translateY(-1px);
+}
+
+.save {
+    background: #2563eb;
+}
+
+.back {
+    background: #64748b;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>
+        <i class="fa-solid fa-box-open"></i>
+        {{ page_title }}
+    </h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" id="packageForm">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="error-message">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+
+        <div class="field">
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <div class="error-message">
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        {% if field.name == 'place_code' %}
+
+        <div class="field">
+            <label>Generated Package Code</label>
+
+            <input
+                type="text"
+                id="generated_code"
+                class="generated-code"
+                readonly
+                placeholder="Select category and enter place code"
+            >
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+        <hr style="border:0;border-top:1px solid #e2e8f0;margin:25px 0;">
+
+        <h3>
+            <i class="fa-solid fa-images"></i>
+            Package Images
+        </h3>
+
+        <!-- UPLOAD / PASTE AREA -->
+
+        <div class="image-upload-area" id="dropArea">
+
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+            <p><strong>Upload or Paste Package Images</strong></p>
+
+            <p>Click to select images, drag and drop, or press Ctrl + V</p>
+
+            <small>JPG, JPEG, PNG, WEBP formats supported</small>
+
+            <br>
+
+            <label for="image_files" class="upload-button">
+                <i class="fa-solid fa-folder-open"></i>
+                Choose Images
+            </label>
+
+        </div>
+
+        <input
+            type="file"
+            id="image_files"
+            name="image_files"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+        >
+
+        <div class="image-hint" id="uploadStatus">
+            No new images selected.
+        </div>
+
+        <div class="image-grid" id="previewGrid"></div>
+
+        <!-- IMAGE URL -->
+
+        <div class="field" style="margin-top:25px;">
+
+            <label for="image_urls">
+                <i class="fa-solid fa-link"></i>
+                Paste Image URLs
+            </label>
+
+            <textarea
+                id="image_urls"
+                name="image_urls"
+                placeholder="Paste image URLs here. Enter one URL per line.&#10;Example: https://example.com/malaysia.jpg"
+            ></textarea>
+
+            <div class="image-hint">
+                Use direct image links ending in .jpg, .png, .webp, etc.
+                Some websites block external image display.
+            </div>
+
+        </div>
+
+        <!-- EXISTING SAVED IMAGES -->
+
+        {% if package and package.images.all %}
+
+        <h3>
+            <i class="fa-solid fa-photo-film"></i>
+            Previously Saved Images
+        </h3>
+
+        <p class="image-hint">
+            Select the checkbox below an image if you want to delete it.
+        </p>
+
+        <div class="image-grid">
+
+            {% for saved_image in package.images.all %}
+
+            <div class="image-card existing-image">
+
+                {% if saved_image.image %}
+                    <img src="{{ saved_image.image.url }}" alt="Package image">
+                {% elif saved_image.image_url %}
+                    <img src="{{ saved_image.image_url }}" alt="Package image">
+                {% endif %}
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="delete_images"
+                        value="{{ saved_image.pk }}"
+                    >
+                    Delete this image
+                </label>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        <div class="actions">
+
+            <button type="submit" class="btn save">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Package
+            </button>
+
+            <a href="{% url 'manage_packages' %}" class="btn back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+// PACKAGE CODE GENERATION
+
+const prefixes = {
+    'INTERNATIONAL TOURS': 'GTIN',
+    'DOMESTIC TOURS': 'GTD',
+    'PILGRIMAGE TOURS': 'GTP',
+    'UPCOMING TOURS': 'GTUP'
+};
+
+const categoryField = document.getElementById('id_package_category');
+const placeField = document.getElementById('id_place_code');
+const previewField = document.getElementById('generated_code');
+
+function updatePackageCode() {
+
+    if (!categoryField || !placeField || !previewField) return;
+
+    const category = categoryField.value;
+    const placeCode = placeField.value.trim().toUpperCase();
+    const prefix = prefixes[category] || '';
+
+    previewField.value =
+        prefix && placeCode ? prefix + '-' + placeCode : '';
+}
+
+categoryField?.addEventListener('change', updatePackageCode);
+placeField?.addEventListener('input', updatePackageCode);
+
+updatePackageCode();
+
+
+// IMAGE UPLOAD AND PREVIEW
+
+const fileInput = document.getElementById('image_files');
+const previewGrid = document.getElementById('previewGrid');
+const dropArea = document.getElementById('dropArea');
+const uploadStatus = document.getElementById('uploadStatus');
+
+let selectedFiles = [];
+
+function renderPreviews() {
+
+    previewGrid.innerHTML = '';
+
+    selectedFiles.forEach((file, index) => {
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+
+            const card = document.createElement('div');
+            card.className = 'image-card';
+
+            const img = document.createElement('img');
+            img.src = event.target.result;
+            img.alt = file.name;
+
+            const name = document.createElement('div');
+            name.className = 'image-name';
+            name.textContent = file.name;
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'remove-image';
+            remove.innerHTML = '&times;';
+
+            remove.onclick = function() {
+                selectedFiles.splice(index, 1);
+                updateFileInput();
+                renderPreviews();
+            };
+
+            card.appendChild(img);
+            card.appendChild(remove);
+            card.appendChild(name);
+
+            previewGrid.appendChild(card);
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    uploadStatus.textContent =
+        selectedFiles.length + ' new image(s) selected.';
+}
+
+function updateFileInput() {
+
+    const dataTransfer = new DataTransfer();
+
+    selectedFiles.forEach(file => {
+        dataTransfer.items.add(file);
+    });
+
+    fileInput.files = dataTransfer.files;
+}
+
+function addFiles(files) {
+
+    Array.from(files).forEach(file => {
+
+        if (!file.type.startsWith('image/')) return;
+
+        const alreadyAdded = selectedFiles.some(
+            existing =>
+                existing.name === file.name &&
+                existing.size === file.size &&
+                existing.lastModified === file.lastModified
+        );
+
+        if (!alreadyAdded) {
+            selectedFiles.push(file);
+        }
+
+    });
+
+    updateFileInput();
+    renderPreviews();
+}
+
+fileInput.addEventListener('change', function() {
+    addFiles(this.files);
+});
+
+
+// DRAG AND DROP
+
+dropArea.addEventListener('dragover', function(event) {
+    event.preventDefault();
+    dropArea.classList.add('dragover');
+});
+
+dropArea.addEventListener('dragleave', function() {
+    dropArea.classList.remove('dragover');
+});
+
+dropArea.addEventListener('drop', function(event) {
+    event.preventDefault();
+    dropArea.classList.remove('dragover');
+    addFiles(event.dataTransfer.files);
+});
+
+
+// CLICK TO SELECT FILES
+
+dropArea.addEventListener('click', function(event) {
+    if (event.target.closest('label')) return;
+    fileInput.click();
+});
+
+
+// PASTE COPIED IMAGE
+
+document.addEventListener('paste', function(event) {
+
+    const items = event.clipboardData.items;
+
+    for (let i = 0; i < items.length; i++) {
+
+        const item = items[i];
+
+        if (item.type.startsWith('image/')) {
+
+            const file = item.getAsFile();
+
+            if (file) {
+                addFiles([file]);
+            }
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>

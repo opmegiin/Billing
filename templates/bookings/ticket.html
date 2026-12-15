@@ -1,0 +1,706 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gowrinanda Tours & Travels Ticket</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #eee url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg") center / cover fixed no-repeat;
+    font-family: "Times New Roman", serif;
+    color: #111;
+}
+
+.ticket {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border: 1px solid #777;
+    padding: 10px;
+}
+
+.logo {
+    text-align: center;
+    padding: 12px 0 5px;
+}
+
+.logo h1 {
+    font-family: Arial, sans-serif;
+    font-size: 43px;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+.logo h2 {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    margin: -3px 0 0;
+}
+
+.company {
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    border-top: 1px solid #333;
+    padding: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+td, th {
+    border: 1px solid #555;
+    padding: 5px;
+}
+
+th {
+    text-align: center;
+}
+
+.center {
+    text-align: center;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.section-title {
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 3px;
+}
+
+.transaction th {
+    text-align: center;
+    height: 35px;
+}
+
+.transaction td {
+    height: 35px;
+    text-align: right;
+    color: #a52a2a;
+    font-weight: bold;
+}
+
+.terms {
+    border: 1px solid #555;
+    padding: 8px 10px;
+    font-size: 9px;
+    line-height: 1.4;
+    margin-top: 5px;
+    text-align: justify;
+}
+
+.terms p {
+    margin: 3px 0;
+}
+
+.contact {
+    color: #a52a2a;
+    font-weight: bold;
+    border-top: 1px solid #555;
+    padding: 5px;
+    font-size: 11px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px auto;
+}
+
+.buttons button {
+    padding: 12px 22px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.print-btn {
+    background: #123b65;
+}
+
+.pdf-btn {
+    background: #198754;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+}
+
+.whatsapp-btn:hover {
+    background: #128C7E;
+}
+
+.back-btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.back-btn {
+    background: #007bff;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: #0056b3;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .ticket {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        border: 1px solid #555;
+    }
+
+    .buttons,
+    .back-btn-container {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .ticket {
+        padding: 5px;
+    }
+
+    .logo h1 {
+        font-size: 32px;
+    }
+
+    .logo h2 {
+        font-size: 14px;
+    }
+
+    table {
+        font-size: 10px;
+    }
+
+    td, th {
+        padding: 3px;
+        word-break: break-word;
+    }
+
+    .terms {
+        font-size: 8px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .buttons button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ticket" id="ticket">
+
+    <!-- COMPANY LOGO -->
+
+    <div class="logo">
+        <h1>GOWRINANDA</h1>
+        <h2>TOURS | TRAVELS</h2>
+    </div>
+
+    <div class="company">
+        Gowrinanda Tours & Travels, Muthuvara, Thrissur, Kerala 680553, India
+        <br>
+        gourinandatravels@gmail.com
+        <br>
+        9847482355
+    </div>
+
+    <!-- PACKAGE CODE AND MONTH YEAR -->
+
+    <table>
+        <tr>
+            <td>
+                <b>RESERVATION MESSAGE : </b>
+                Thank you for using Gowrinanda Travels reservation facility.
+            </td>
+
+            <td class="center">
+                <b>PACKAGE CODE / MONTH & YEAR</b>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                Your ticket has been booked and the details are indicated below
+            </td>
+
+            <td class="center">
+                <b>
+                    {{ booking.package.package_code|default:"-" }}-
+                    {{ booking.booking_date|date:"M Y"|upper }}
+                </b>
+            </td>
+        </tr>
+    </table>
+
+    <!-- TICKET DETAILS -->
+
+    <div class="section-title">Ticket Details:</div>
+
+    <table>
+        <tr>
+            <td class="bold">PNR</td>
+            <td class="center">{{ booking.pnr }}</td>
+
+            <td class="bold">DURATION</td>
+            <td class="center">{{ booking.duration }}</td>
+        </tr>
+
+        <tr>
+            <td class="bold">PACKAGE COST/Pax</td>
+            <td class="center">₹{{ booking.package_cost }}</td>
+
+            <td class="bold">BOARDING</td>
+            <td class="center">{{ booking.boarding }}</td>
+        </tr>
+
+        <tr>
+            <td class="bold">PACKAGE NAME</td>
+            <td class="center">{{ booking.package_name }}</td>
+
+            <td class="bold">DATE OF BOARDING</td>
+            <td class="center">{{ booking.boarding_date }}</td>
+        </tr>
+
+        <tr>
+            <td class="bold">DATE OF BOOKING</td>
+            <td class="center">{{ booking.booking_date }}</td>
+
+            <td class="bold">SCHEDULED DEPARTURE</td>
+            <td class="center">{{ booking.departure_time }}</td>
+        </tr>
+
+        <tr>
+            <td class="bold">NO. OF PASSENGERS</td>
+            <td class="center">{{ booking.total_passengers }}</td>
+
+            <td class="bold">ADDRESS</td>
+            <td>{{ booking.address }}</td>
+        </tr>
+    </table>
+
+    <!-- PASSENGER DETAILS -->
+
+    <div class="section-title">Passenger Details:</div>
+
+    <table>
+        <tr>
+            <th>SL NO</th>
+            <th>Name</th>
+            <th>Age & Gender</th>
+            <th>Mobile Number</th>
+        </tr>
+
+        {% for passenger in booking.passengers.all %}
+        <tr>
+            <td class="center">{{ forloop.counter }}</td>
+            <td>{{ passenger.name }}</td>
+
+            <td class="center">
+                {{ passenger.age }}/{{ passenger.get_gender_display }}
+            </td>
+
+            <td class="center">{{ passenger.mobile }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="center">
+                No passenger details available
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- TRANSACTION DETAILS -->
+
+    <div class="section-title">Transaction Details:</div>
+
+    <table class="transaction">
+        <tr>
+            <th>Total</th>
+            <th>Amount Paid</th>
+            <th>Balance</th>
+        </tr>
+
+        <tr>
+            <td>₹{{ booking.total }}</td>
+            <td>₹{{ booking.amount_paid }}</td>
+            <td>₹{{ booking.balance }}</td>
+        </tr>
+    </table>
+
+    <!-- PAYMENT DETAILS -->
+
+    <div class="section-title">Payment Details:</div>
+
+    <table>
+        <tr>
+            <th>Payment Date</th>
+            <th>Payment Mode</th>
+            <th>Payment ID</th>
+            <th>Amount</th>
+        </tr>
+
+        {% for payment in booking.payments.all %}
+        <tr>
+            <td class="center">
+                {{ payment.payment_date|date:"d-m-Y" }}
+            </td>
+
+            <td class="center">
+                {{ payment.get_payment_mode_display }}
+            </td>
+
+            <td class="center">
+                {{ payment.payment_id|default:"-" }}
+            </td>
+
+            <td class="center">
+                ₹{{ payment.amount }}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="4" class="center">
+                No payment recorded
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- TERMS AND CONDITIONS -->
+
+    <div class="section-title">Terms & Conditions:</div>
+
+    <div class="terms">
+
+        <p>1) Balance payment due, should be remitted 15 days prior to the journey starting date.</p>
+
+        <p>2) Company does not have any responsibility if the payment is not done as per the terms and conditions in the proposed itinerary and VRM.</p>
+
+        <p>3) Journey will not be allowed without this Receipt or VRM (Virtual Reservation Message). Passengers are requested to report at least 30 minutes before tour departure time as per itinerary. Please carry along your Original Identity Proof throughout the journey.</p>
+
+        <p>4) If the passenger fails to join before the tour departure time as per the itinerary, there will be no refund option available to the passenger.</p>
+
+        <p>5) Gowrinanda Travels shall not in any way be responsible for any loss or theft of goods & valuables of the tourist en-route.</p>
+
+        <p>6) Gowrinanda Travels shall not be responsible in any manner whatsoever for any delay or inconvenience to the passengers during the journey, either due to the breaking down of the vehicle or due to any other cause/unforeseen circumstances beyond the control of Saarathi Travels.</p>
+
+        <p>7) Children below the age of 2 years will be allowed to travel free of cost. Children between the age of 2 to 11 years will be allowed a 25% discount except on international tours. The discount holders will not be entitled to have separate seats in transport and no separate accommodation or Extra bed in package tours.</p>
+
+        <p>8) The seat number, if any, in the VRM, is applicable for large coaches used for transport and is indicative only. In case the number of passengers is less than the required capacity, the tour will be arranged in bus/minibus/tempo travellers/cars or similar according to the number of passengers. In such cases, there will be changes in the seat numbers and positions allotted at the time of booking.</p>
+
+        <p>9) The fare is inclusive of road transportation, accommodation, and food in the package tours, as mentioned in the itinerary (to read and understand in the context of the concerned tour code itinerary only).</p>
+
+        <p>10) The tour charges mentioned in the VRM & itineraries are inclusive of GST.</p>
+
+        <p>11) The management reserves all rights to make changes en route or to cancel or to omit any place of visit, whenever & if necessary.</p>
+
+        <p>12) The management reserves all rights to cancel the tour if sufficient members do not exist.</p>
+
+        <p>13) In the case of North Indian group tours, if the cancellation is intimated 30 days prior to the travel date, a refund shall be made after holding the cancellation charges wherever applicable. If the cancellation is not informed in writing prior to 30 days from the travel date, then cancellation requests will not be accepted, and no refund will be made.</p>
+
+        <p>14) International group tours: No Cancellation & Refund.</p>
+
+        <p>15) For Sabarimala pilgrim tours, South Indian tours, if the cancellation is intimated 15 days prior to the travel date, a refund shall be made after holding the cancellation charges wherever applicable. If the cancellation is not informed in writing prior to 15 days from the travel date, then cancellation requests will not be accepted, and no refund will be made.</p>
+
+        <p>16) Places of visit are subject to opening for public visits only. If in case any monuments or places of visit are closed for public entry due to any reason, the company is not liable for the same and no refund will be allowed in such case.</p>
+
+        <p>17) If the journey is blocked, diverted, delayed, or cancelled for any reasons beyond our control such as Road Bandh, Train/Flight cancellation or delay, Strike, Natural Calamities (Earthquakes, floods, cyclones, hurricanes, Tsunami, land sinking, Avalanche, landslides, etc.), Pandemic or such communal diseases, etc., the company will not allow any refund.</p>
+
+        <p>18) Passengers must read and understand the tour itinerary carefully before booking the tour. On booking it implies that you have read, understood, and agree to the itinerary and terms & conditions.</p>
+
+        <p>19) All disputes are subject to Ernakulam Jurisdiction.</p>
+
+    </div>
+
+    <div class="contact">
+        If you have any query or need any clarification
+        please contact our Customer Help Desk: 9847482355
+    </div>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+    <button type="button" class="print-btn" onclick="window.print()">
+        PRINT TICKET
+    </button>
+
+    <button type="button" class="pdf-btn" onclick="downloadPDF()">
+        SAVE AS PDF
+    </button>
+
+    <button type="button" class="whatsapp-btn" onclick="shareWhatsApp()">
+        SHARE ON WHATSAPP
+    </button>
+
+</div>
+
+<div class="back-btn-container">
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        BACK
+    </a>
+</div>
+
+<!-- PDF LIBRARIES -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+
+// Generate PDF
+
+async function createTicketPDF() {
+
+    const ticket = document.getElementById("ticket");
+
+    const canvas = await html2canvas(ticket, {
+        scale: 2,
+        backgroundColor: "#ffffff",
+        useCORS: true,
+        logging: false
+    });
+
+    const { jsPDF } = window.jspdf;
+
+    const pdf = new jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a4"
+    });
+
+    const pageWidth = 210;
+    const pageHeight = 297;
+    const margin = 8;
+
+    const usableWidth = pageWidth - margin * 2;
+    const usableHeight = pageHeight - margin * 2;
+
+    const imageHeight = canvas.height * usableWidth / canvas.width;
+
+    const pageCanvasHeight = Math.floor(
+        canvas.width * usableHeight / usableWidth
+    );
+
+    let sourceY = 0;
+    let pageNumber = 0;
+
+    while (sourceY < canvas.height) {
+
+        const sliceHeight = Math.min(
+            pageCanvasHeight,
+            canvas.height - sourceY
+        );
+
+        const pageCanvas = document.createElement("canvas");
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = sliceHeight;
+
+        const context = pageCanvas.getContext("2d");
+
+        context.drawImage(
+            canvas,
+            0, sourceY,
+            canvas.width, sliceHeight,
+            0, 0,
+            canvas.width, sliceHeight
+        );
+
+        const image = pageCanvas.toDataURL("image/jpeg", 0.95);
+
+        if (pageNumber > 0) {
+            pdf.addPage();
+        }
+
+        const renderedHeight =
+            sliceHeight * usableWidth / canvas.width;
+
+        pdf.addImage(
+            image,
+            "JPEG",
+            margin,
+            margin,
+            usableWidth,
+            renderedHeight
+        );
+
+        sourceY += sliceHeight;
+        pageNumber++;
+    }
+
+    return pdf;
+}
+
+
+// PDF FILE NAME
+
+function getTicketFileName() {
+    return "Gowrinanda_Ticket_{{ booking.pnr|default:'Ticket' }}.pdf";
+}
+
+
+// SAVE PDF
+
+async function downloadPDF() {
+
+    const button = document.querySelector(".pdf-btn");
+
+    button.disabled = true;
+    button.innerText = "Preparing PDF...";
+
+    try {
+
+        const pdf = await createTicketPDF();
+
+        pdf.save(getTicketFileName());
+
+    } catch (error) {
+
+        console.error(error);
+        alert("PDF Download Failed!");
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "SAVE AS PDF";
+
+    }
+}
+
+
+// SHARE PDF + MESSAGE
+
+ 
+async function shareWhatsApp() {
+
+    const button = document.querySelector(".whatsapp-btn");
+
+    // Open WhatsApp immediately to avoid popup blocking
+    const whatsappWindow = window.open("about:blank", "_blank");
+
+    button.disabled = true;
+    button.innerText = "Preparing PDF...";
+
+    try {
+
+        // Generate ticket PDF
+        const pdf = await createTicketPDF();
+
+        const fileName = "Gowrinanda_Ticket_{{ booking.pnr }}.pdf";
+
+        // Download PDF automatically
+        pdf.save(fileName);
+
+        // WhatsApp message
+        const message =
+            "Gowrinanda Tours & Travels\n\n" +
+            "Your booking ticket is ready.\n\n" +
+            "PNR: {{ booking.pnr }}\n" +
+            "Package: {{ booking.package_name }}\n" +
+            "Package Code: {{ booking.package.package_code|default:'-' }}\n" +
+            "Date: {{ booking.booking_date|date:'d-m-Y' }}\n\n" +
+            "Please find your ticket PDF attached.";
+
+        // Open WhatsApp Web with prepared message
+        const whatsappURL =
+            "https://web.whatsapp.com/send?text=" +
+            encodeURIComponent(message);
+
+        if (whatsappWindow) {
+            whatsappWindow.location.href = whatsappURL;
+        } else {
+            window.location.href = whatsappURL;
+        }
+
+        alert(
+            "Ticket PDF downloaded successfully!\n\n" +
+            "WhatsApp open aakumbol recipient select cheyyuka. " +
+            "Downloaded PDF attach cheythu send cheyyuka."
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (whatsappWindow) {
+            whatsappWindow.close();
+        }
+
+        alert("PDF creation failed. Please try again.");
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "SHARE ON WHATSAPP";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

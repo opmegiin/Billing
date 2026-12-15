@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>GOWRINANDA - New Booking</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+    background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* MAIN CARD */
+.main-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 9px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin: 0;
+    letter-spacing: 2px;
+    font-size: 32px;
+}
+
+.header h3 {
+    margin: 8px 0;
+}
+
+.header p {
+    margin-bottom: 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* SECTIONS */
+.form-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.form-section h2 {
+    color: #172554;
+    font-size: 19px;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 12px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 25px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #334155;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.field input[readonly] {
+    background: #eff6ff;
+    color: #172554;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+.field textarea {
+    height: 50px;
+    min-height: 50px;
+    resize: vertical;
+}
+
+/* PASSENGERS */
+.passenger {
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.passenger h3 {
+    color: #172554;
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.add-btn {
+    background: #16a34a;
+    color: white;
+    margin-top: 5px;
+}
+
+.add-btn:hover {
+    background: #15803d;
+}
+
+.remove-btn {
+    background: #dc2626;
+    color: white;
+    margin-top: 15px;
+}
+
+.remove-btn:hover {
+    background: #b91c1c;
+}
+
+/* AMOUNT SUMMARY */
+.total-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #dbeafe;
+    font-size: 15px;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row strong {
+    color: #172554;
+}
+
+.balance {
+    color: #dc2626;
+    font-size: 18px;
+}
+
+/* SAVE BUTTON */
+.save-btn {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+    font-size: 17px;
+    padding: 15px;
+    margin-top: 22px;
+    border-radius: 7px;
+}
+
+.save-btn:hover {
+    background: #1d4ed8;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+/* MESSAGES AND ERRORS */
+.errorlist {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 5px;
+    padding-left: 15px;
+}
+
+.messages {
+    padding: 12px;
+    background: #fef3c7;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    color: #92400e;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:650px) {
+    body {
+        padding: 10px;
+    }
+
+    .main-card {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 20px 10px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-section {
+        padding: 15px 0;
+    }
+
+    .summary-row {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="main-card">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>GOWRINANDA</h1>
+        <h3>TOURS & TRAVELS</h3>
+        <p>NEW BOOKING FORM</p>
+    </div>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- HIDDEN PACKAGE CODE FOR POST -->
+        <input type="hidden"
+               name="package_code"
+               value="{{ package_code }}">
+
+        <!-- 1. BOOKING DETAILS -->
+        <div class="form-section">
+
+            <h2>1. Booking Details</h2>
+
+            <div class="grid">
+
+                <!-- AUTOMATIC PACKAGE CODE -->
+                <div class="field">
+
+                    <label for="package_code_display">
+                        Package Code
+                    </label>
+
+                    <input type="text"
+                           id="package_code_display"
+                           value="{{ package_code|default:'' }}"
+                           readonly
+                           placeholder="Select a package first">
+
+                </div>
+
+                {% for field in booking_form %}
+
+                    {% if field.is_hidden %}
+
+                        {{ field }}
+
+                    {% else %}
+
+                        <div class="field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="error-message">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <!-- 2. PASSENGER DETAILS -->
+        <div class="form-section">
+
+            <h2>2. Passenger Details</h2>
+
+            {{ passenger_formset.management_form }}
+
+            <div id="passenger-container">
+
+                {% for passenger in passenger_formset %}
+
+                    <div class="passenger">
+
+                        <h3>Passenger {{ forloop.counter }}</h3>
+
+                        {% for hidden in passenger.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
+
+                        <div class="grid">
+
+                            {% for field in passenger %}
+
+                                {% if not field.is_hidden and field.name != "DELETE" %}
+
+                                    <div class="field">
+
+                                        <label for="{{ field.id_for_label }}">
+                                            {{ field.label }}
+                                        </label>
+
+                                        {{ field }}
+
+                                        {% if field.errors %}
+                                            <div class="error-message">
+                                                {{ field.errors }}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                        <button type="button"
+                                class="remove-btn remove-passenger">
+                            Remove Passenger
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="button"
+                    class="add-btn"
+                    id="add-passenger">
+                + Add Passenger
+            </button>
+
+            <!-- EMPTY PASSENGER TEMPLATE -->
+            <template id="empty-passenger">
+
+                <div class="passenger">
+
+                    <h3>Passenger __number__</h3>
+
+                    {% for hidden in passenger_formset.empty_form.hidden_fields %}
+                        {{ hidden }}
+                    {% endfor %}
+
+                    <div class="grid">
+
+                        {% for field in passenger_formset.empty_form %}
+
+                            {% if not field.is_hidden and field.name != "DELETE" %}
+
+                                <div class="field">
+
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+                                    </label>
+
+                                    {{ field }}
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    <button type="button"
+                            class="remove-btn remove-passenger">
+                        Remove Passenger
+                    </button>
+
+                </div>
+
+            </template>
+
+        </div>
+
+        <!-- 3. PAYMENT DETAILS -->
+        <div class="form-section">
+
+            <h2>3. Payment Details</h2>
+
+            <div class="grid">
+
+                {% for field in payment_form %}
+
+                    {% if field.is_hidden %}
+
+                        {{ field }}
+
+                    {% else %}
+
+                        <div class="field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="error-message">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- 4. AMOUNT SUMMARY -->
+        <div class="form-section">
+
+            <h2>4. Amount Summary</h2>
+
+            <div class="total-box">
+
+                <div class="summary-row">
+                    <strong>Package Total</strong>
+                    <strong>₹<span id="total">0.00</span></strong>
+                </div>
+
+                <div class="summary-row">
+                    <strong>Amount Paid</strong>
+                    <strong>₹<span id="paid">0.00</span></strong>
+                </div>
+
+                <div class="summary-row">
+                    <strong class="balance">Balance</strong>
+                    <strong class="balance">
+                        ₹<span id="balance">0.00</span>
+                    </strong>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                SAVE BOOKING
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+</div>
+
+<script>
+
+/* ==================================
+   ADD AND REMOVE PASSENGERS
+================================== */
+
+const addButton = document.getElementById('add-passenger');
+const passengerContainer = document.getElementById('passenger-container');
+
+const totalForms = document.querySelector(
+    'input[name$="-TOTAL_FORMS"]'
+);
+
+const emptyTemplate = document.getElementById('empty-passenger');
+
+
+function updatePassengerNumbers() {
+
+    const passengers = passengerContainer.querySelectorAll('.passenger');
+
+    passengers.forEach((passenger, index) => {
+
+        passenger.querySelector('h3').textContent =
+            'Passenger ' + (index + 1);
+
+    });
+
+}
+
+
+function syncPassengerCount() {
+
+    const countInput = document.getElementById('id_total_passengers');
+
+    if (countInput) {
+
+        countInput.value =
+            passengerContainer.querySelectorAll('.passenger').length;
+
+    }
+
+}
+
+
+function reindexPassengerForms() {
+
+    const passengers = passengerContainer.querySelectorAll('.passenger');
+
+    const prefix = totalForms.name.replace('-TOTAL_FORMS', '');
+
+    passengers.forEach((passenger, index) => {
+
+        passenger.querySelectorAll('[name]').forEach(element => {
+
+            element.name = element.name.replace(
+                new RegExp(prefix + '-\\d+-'),
+                prefix + '-' + index + '-'
+            );
+
+        });
+
+        passenger.querySelectorAll('[id]').forEach(element => {
+
+            element.id = element.id.replace(
+                new RegExp(prefix + '-\\d+-'),
+                prefix + '-' + index + '-'
+            );
+
+        });
+
+        passenger.querySelectorAll('label[for]').forEach(label => {
+
+            label.htmlFor = label.htmlFor.replace(
+                new RegExp(prefix + '-\\d+-'),
+                prefix + '-' + index + '-'
+            );
+
+        });
+
+    });
+
+    totalForms.value = passengers.length;
+
+    updatePassengerNumbers();
+    syncPassengerCount();
+
+}
+
+
+function addRemoveEvent(button) {
+
+    button.addEventListener('click', function() {
+
+        const passenger = button.closest('.passenger');
+
+        passenger.remove();
+
+        reindexPassengerForms();
+        updateSummary();
+
+    });
+
+}
+
+
+// EXISTING REMOVE BUTTONS
+document.querySelectorAll('.remove-passenger').forEach(button => {
+    addRemoveEvent(button);
+});
+
+
+// ADD PASSENGER
+function addPassenger() {
+
+    if (!totalForms) {
+        alert('Passenger formset management field not found.');
+        return;
+    }
+
+    const index = Number(totalForms.value);
+
+    const html = emptyTemplate.innerHTML
+        .replaceAll('__prefix__', index)
+        .replaceAll('__number__', index + 1);
+
+    const wrapper = document.createElement('div');
+
+    wrapper.innerHTML = html;
+
+    const passenger = wrapper.firstElementChild;
+
+    passengerContainer.appendChild(passenger);
+
+    totalForms.value = index + 1;
+
+    addRemoveEvent(
+        passenger.querySelector('.remove-passenger')
+    );
+
+    updatePassengerNumbers();
+    syncPassengerCount();
+    updateSummary();
+
+}
+
+
+addButton.addEventListener('click', addPassenger);
+
+
+/* ==================================
+   AUTOMATIC AMOUNT CALCULATION
+================================== */
+
+const packageCost = document.getElementById('id_package_cost');
+
+const passengerCount = document.getElementById('id_total_passengers');
+
+const paidInput = document.getElementById('id_amount');
+
+
+function updateSummary() {
+
+    const cost = packageCost
+        ? Number(packageCost.value) || 0
+        : 0;
+
+    const count = passengerCount
+        ? Number(passengerCount.value) || 0
+        : 0;
+
+    const paid = paidInput
+        ? Number(paidInput.value) || 0
+        : 0;
+
+    const total = cost * count;
+
+    const balance = total - paid;
+
+    document.getElementById('total').textContent =
+        total.toFixed(2);
+
+    document.getElementById('paid').textContent =
+        paid.toFixed(2);
+
+    document.getElementById('balance').textContent =
+        balance.toFixed(2);
+
+}
+
+
+/* INPUT EVENTS */
+[
+    packageCost,
+    passengerCount,
+    paidInput
+
+].forEach(element => {
+
+    if (element) {
+
+        element.addEventListener('input', updateSummary);
+        element.addEventListener('change', updateSummary);
+
+    }
+
+});
+
+
+/* INITIAL CALCULATION */
+updateSummary();
+updatePassengerNumbers();
+syncPassengerCount();
+
+</script>
+
+</body>
+</html>

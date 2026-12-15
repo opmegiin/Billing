@@ -1,0 +1,675 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Booking - Saarathi Tours & Travels</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f3f5f9;
+    font-family: Arial, sans-serif;
+    color: #263247;
+    background:url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.header {
+    background: #142d4e;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.header h2 {
+    margin: 0 0 8px;
+}
+
+.header p {
+    margin: 5px 0;
+    color: #d4dfed;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.section-title {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #142d4e;
+    border-bottom: 2px solid #e9edf3;
+    padding-bottom: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d5dce7;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2878c8;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+.errorlist {
+    color: #dc3545;
+    font-size: 13px;
+    padding-left: 18px;
+}
+
+.form-row {
+    background: #f8faff;
+    border: 1px solid #e1e7f0;
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.form-row p {
+    margin: 0 0 14px;
+}
+
+.form-row p:last-child {
+    margin-bottom: 0;
+}
+
+.add-btn {
+    background: #e7f1ff;
+    color: #1764b0;
+    border: 1px solid #b9d6f5;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #d6e9ff;
+}
+
+.summary {
+    background: #142d4e;
+    color: white;
+    padding: 23px;
+    border-radius: 10px;
+}
+
+.summary h3 {
+    margin-top: 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ffffff30;
+}
+
+.summary-row:last-child {
+    border: none;
+}
+
+.balance {
+    font-size: 21px;
+    font-weight: bold;
+    color: #72e6a4;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.save-btn, .cancel-btn {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.save-btn {
+    background: #16864b;
+    color: white;
+}
+
+.cancel-btn {
+    background: #e5e9ef;
+    color: #263247;
+}
+
+/* .messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    background: #fff3cd;
+    color: #795600;
+} */
+
+.deleted-row {
+    opacity: 0.4;
+    background: #ffeaea;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+        <h2>Edit Booking</h2>
+        <p>
+            PNR: {{ booking.pnr }}
+            |
+            Receipt: {{ booking.receipt_no }}
+        </p>
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    <!-- {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %} -->
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- 1. BOOKING DETAILS -->
+
+        <div class="card">
+
+            <div class="section-title">
+                1. Booking Details
+            </div>
+
+            {{ booking_form.non_field_errors }}
+
+            <div class="grid">
+
+                {% for field in booking_form %}
+
+                <div class="field">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {{ field.errors }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- 2. PASSENGER DETAILS -->
+
+        <div class="card">
+
+            <div class="section-title">
+                2. Passenger Details
+            </div>
+
+            {{ passenger_formset.management_form }}
+
+            {{ passenger_formset.non_form_errors }}
+
+            <div id="passenger-container">
+
+                {% for form in passenger_formset %}
+
+                <div class="form-row passenger-row">
+
+                    {{ form.non_field_errors }}
+
+                    {{ form.as_p }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- NEW PASSENGER TEMPLATE -->
+
+            <template id="passenger-empty-form">
+
+                <div class="form-row passenger-row">
+
+                    {{ passenger_formset.empty_form.as_p }}
+
+                </div>
+
+            </template>
+
+
+            <button type="button"
+                    class="add-btn"
+                    id="add-passenger">
+
+                + Add Passenger
+
+            </button>
+
+        </div>
+
+
+        <!-- 3. PAYMENT DETAILS -->
+
+        <div class="card">
+
+            <div class="section-title">
+                3. Payment Details
+            </div>
+
+            {{ payment_formset.management_form }}
+
+            {{ payment_formset.non_form_errors }}
+
+            <div id="payment-container">
+
+                {% for form in payment_formset %}
+
+                <div class="form-row payment-row">
+
+                    {{ form.non_field_errors }}
+
+                    {{ form.as_p }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- NEW PAYMENT TEMPLATE -->
+
+            <template id="payment-empty-form">
+
+                <div class="form-row payment-row">
+
+                    {{ payment_formset.empty_form.as_p }}
+
+                </div>
+
+            </template>
+
+
+            <button type="button"
+                    class="add-btn"
+                    id="add-payment">
+
+                + Add Payment
+
+            </button>
+
+        </div>
+
+
+        <!-- 4. PAYMENT SUMMARY -->
+
+        <div class="card">
+
+            <div class="section-title">
+                4. Payment Summary
+            </div>
+
+            <div class="summary">
+
+                <h3>Booking Amount Summary</h3>
+
+                <div class="summary-row">
+                    <span>Package Total</span>
+                    <strong id="total-amount">₹0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <strong id="discount-amount">₹0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Paid Amount</span>
+                    <strong id="paid-amount">₹0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Balance</span>
+
+                    <strong class="balance"
+                            id="balance-amount">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVE AND CANCEL -->
+
+        <div class="buttons">
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+            <a href="{% url 'ticket' booking.pk %}"
+               class="cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+// =====================================
+// ADD DYNAMIC FORM
+// =====================================
+
+function addForm(containerId, templateId, prefix) {
+
+    const container = document.getElementById(containerId);
+
+    const template = document.getElementById(templateId);
+
+    const totalForms = document.getElementById(
+        'id_' + prefix + '-TOTAL_FORMS'
+    );
+
+    const formIndex = parseInt(totalForms.value);
+
+    const html = template.innerHTML.replace(
+        /__prefix__/g,
+        formIndex
+    );
+
+    container.insertAdjacentHTML('beforeend', html);
+
+    totalForms.value = formIndex + 1;
+
+    calculateSummary();
+
+}
+
+
+// =====================================
+// ADD PASSENGER BUTTON
+// =====================================
+
+document.getElementById('add-passenger').addEventListener(
+    'click',
+    function() {
+
+        addForm(
+            'passenger-container',
+            'passenger-empty-form',
+            '{{ passenger_formset.prefix }}'
+        );
+
+    }
+);
+
+
+// =====================================
+// ADD PAYMENT BUTTON
+// =====================================
+
+document.getElementById('add-payment').addEventListener(
+    'click',
+    function() {
+
+        addForm(
+            'payment-container',
+            'payment-empty-form',
+            '{{ payment_formset.prefix }}'
+        );
+
+    }
+);
+
+
+// =====================================
+// GET NUMBER
+// =====================================
+
+function getNumber(selector) {
+
+    const element = document.querySelector(selector);
+
+    return element
+        ? parseFloat(element.value) || 0
+        : 0;
+
+}
+
+
+// =====================================
+// LIVE CALCULATION
+// =====================================
+
+function calculateSummary() {
+
+    const packageCost = getNumber(
+        '[name="package_cost"]'
+    );
+
+    const passengers = getNumber(
+        '[name="total_passengers"]'
+    );
+
+    const discount = getNumber(
+        '[name="discount"]'
+    );
+
+    const total = packageCost * passengers;
+
+    let paid = 0;
+
+
+    // Calculate existing and new payments
+
+    document.querySelectorAll(
+        '#payment-container .payment-row'
+    ).forEach(function(row) {
+
+        const deleteCheckbox = row.querySelector(
+            'input[name$="-DELETE"]'
+        );
+
+        if (deleteCheckbox && deleteCheckbox.checked) {
+            return;
+        }
+
+        const amountInput = row.querySelector(
+            'input[name$="-amount"]'
+        );
+
+        if (amountInput) {
+
+            paid += parseFloat(amountInput.value) || 0;
+
+        }
+
+    });
+
+
+    const balance = total - discount - paid;
+
+
+    // Display amounts
+
+    document.getElementById('total-amount').textContent =
+        '₹' + total.toFixed(2);
+
+    document.getElementById('discount-amount').textContent =
+        '₹' + discount.toFixed(2);
+
+    document.getElementById('paid-amount').textContent =
+        '₹' + paid.toFixed(2);
+
+    document.getElementById('balance-amount').textContent =
+        '₹' + balance.toFixed(2);
+
+}
+
+
+// =====================================
+// UPDATE ON INPUT
+// =====================================
+
+document.addEventListener('input', function(event) {
+
+    if (
+        event.target.matches(
+            '[name="package_cost"], ' +
+            '[name="total_passengers"], ' +
+            '[name="discount"], ' +
+            '[name$="-amount"]'
+        )
+    ) {
+
+        calculateSummary();
+
+    }
+
+});
+
+
+// =====================================
+// DELETE HANDLING
+// =====================================
+
+document.addEventListener('change', function(event) {
+
+    if (event.target.matches('input[name$="-DELETE"]')) {
+
+        const row = event.target.closest('.form-row');
+
+        if (row) {
+
+            row.classList.toggle(
+                'deleted-row',
+                event.target.checked
+            );
+
+        }
+
+        calculateSummary();
+
+    }
+
+});
+
+
+// =====================================
+// INITIAL CALCULATION
+// =====================================
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    calculateSummary();
+
+});
+
+calculateSummary();
+
+</script>
+
+</body>
+</html>

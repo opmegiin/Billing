@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Passengers - Gowrinanda Tours & Travels</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+            background:url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h2 {
+            color:black;
+            text-align: center;
+        }
+
+        .back-btn {
+            background: #123b65;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #123b65;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .count {
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2><i class="fa-solid fa-users"></i> All Passenger Details</h2>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            <i class="fa-solid fa-house"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="table-box">
+
+        <p class="count">
+            Total Passengers: <strong>{{ passengers|length }}</strong>
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Passenger Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Mobile</th>
+                    <th>Seat Number</th>
+                    <th>Package</th>
+                    <th>PNR</th>
+                    <th>Receipt No</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for passenger in passengers %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ passenger.name }}</td>
+                    <td>{{ passenger.age }}</td>
+                    <td>{{ passenger.gender }}</td>
+                    <td>{{ passenger.mobile }}</td>
+                    <td>{{ passenger.seat_number }}</td>
+                    <td>{{ passenger.booking.package_name }}</td>
+                    <td>{{ passenger.booking.pnr }}</td>
+                    <td>{{ passenger.booking.receipt_no }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="empty">
+                        No passenger details found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

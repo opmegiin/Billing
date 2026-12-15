@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ package.package_name }} - Package Details</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    padding: 25px;
+    color: #172554;
+    background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+}
+
+.box {
+    max-width: 850px;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
+    color: #172554;
+}
+
+.detail {
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail strong {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.detail span {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* IMAGE GALLERY */
+
+.gallery-heading {
+    margin-top: 30px;
+    margin-bottom: 18px;
+    font-size: 19px;
+    color: #172554;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.image-card {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.image-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px #0002;
+}
+
+.image-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.no-images {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+.no-images i {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* IMAGE MODAL */
+
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 38px;
+    color: white;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    padding: 11px 17px;
+    margin-top: 25px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+@media(max-width:600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .box {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .image-card img {
+        height: 250px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>
+        <i class="fa-solid fa-box-open"></i>
+        Package Details
+    </h2>
+
+    <!-- PACKAGE INFORMATION -->
+
+    <div class="detail">
+        <strong>PACKAGE CATEGORY</strong>
+        <span>{{ package.package_category }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>PACKAGE CODE</strong>
+        <span>{{ package.package_code }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>PACKAGE NAME</strong>
+        <span>{{ package.package_name }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>DURATION</strong>
+        <span>{{ package.duration }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>AMOUNT PER PERSON</strong>
+        <span>₹{{ package.package_cost|floatformat:2 }}</span>
+    </div>
+
+
+    <!-- PACKAGE IMAGE GALLERY -->
+
+    <h3 class="gallery-heading">
+        <i class="fa-solid fa-images"></i>
+        Package Images
+    </h3>
+
+    {% if package.images.all %}
+
+    <div class="image-grid">
+
+        {% for img in package.images.all %}
+
+            {% if img.image or img.image_url %}
+
+            <div class="image-card">
+
+                {% if img.image %}
+
+                    <img
+                        src="{{ img.image.url }}"
+                        alt="{{ package.package_name }}"
+                        onclick="openImage(this.src)"
+                    >
+
+                {% elif img.image_url %}
+
+                    <img
+                        src="{{ img.image_url }}"
+                        alt="{{ package.package_name }}"
+                        onclick="openImage(this.src)"
+                    >
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-images">
+        <i class="fa-solid fa-image"></i>
+        <p>No Images Available for this Package</p>
+    </div>
+
+    {% endif %}
+
+
+    <!-- BACK BUTTON -->
+
+    <a href="{% url 'manage_packages' %}" class="btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Packages
+    </a>
+
+</div>
+
+
+<!-- IMAGE FULL SCREEN MODAL -->
+
+<div class="image-modal" id="imageModal" onclick="closeImage()">
+
+    <button class="close-modal" type="button"
+            onclick="closeImage()">
+        &times;
+    </button>
+
+    <img id="modalImage" src="" alt="Full Package Image">
+
+</div>
+
+
+<script>
+
+function openImage(src) {
+
+    document.getElementById('imageModal').style.display = 'flex';
+
+    document.getElementById('modalImage').src = src;
+
+}
+
+function closeImage() {
+
+    document.getElementById('imageModal').style.display = 'none';
+
+    document.getElementById('modalImage').src = '';
+
+}
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+        closeImage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
