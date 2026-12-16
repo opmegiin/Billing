@@ -635,11 +635,104 @@ async function downloadPDF() {
 // SHARE PDF + MESSAGE
 
  
+// PDF prepared earlier but not shared because the browser required a fresh tap
+let pendingShareFile = null;
+
+function getShareMessage() {
+    return (
+        "Gowrinandha Tours & Travels\n\n" +
+        "Your booking ticket is ready.\n\n" +
+        "PNR: {{ booking.pnr }}\n" +
+        "Package: {{ booking.package_name }}\n" +
+        "Package Code: {{ booking.package.package_code|default:'-' }}\n" +
+        "Date: {{ booking.booking_date|date:'d-m-Y' }}\n\n" +
+        "Please find your ticket PDF attached."
+    );
+}
+
+function canShareFiles() {
+    if (!navigator.share || !navigator.canShare) {
+        return false;
+    }
+    try {
+        const testFile = new File([""], "test.pdf", { type: "application/pdf" });
+        return navigator.canShare({ files: [testFile] });
+    } catch (error) {
+        return false;
+    }
+}
+
 async function shareWhatsApp() {
 
     const button = document.querySelector(".whatsapp-btn");
+    const message = getShareMessage();
+    const fileName = getTicketFileName();
 
-    // Open WhatsApp immediately to avoid popup blocking
+    // MOBILE: share the PDF file itself via the Web Share API
+    if (canShareFiles()) {
+
+        let keepPendingLabel = false;
+
+        try {
+
+            let file = pendingShareFile;
+
+            if (!file) {
+                button.disabled = true;
+                button.innerText = "Preparing PDF...";
+
+                const pdf = await createTicketPDF();
+                const blob = pdf.output("blob");
+                file = new File([blob], fileName, { type: "application/pdf" });
+            }
+
+            if (!navigator.canShare({ files: [file] })) {
+                throw new Error("File sharing not supported for this file");
+            }
+
+            pendingShareFile = file;
+
+            await navigator.share({
+                files: [file],
+                title: "Gowrinandha Ticket",
+                text: message
+            });
+
+            pendingShareFile = null;
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+                // User closed the share sheet
+                pendingShareFile = null;
+
+            } else if (error.name === "NotAllowedError" && pendingShareFile) {
+                // PDF generation took too long and the browser dropped the
+                // user gesture. The PDF is ready, so one more tap shares it.
+                keepPendingLabel = true;
+                alert("Ticket PDF is ready. Tap SHARE ON WHATSAPP again to send it.");
+
+            } else {
+                console.error(error);
+                pendingShareFile = null;
+                alert("PDF sharing failed. Please try again.");
+            }
+
+        } finally {
+
+            button.disabled = false;
+            button.innerText = keepPendingLabel
+                ? "TAP AGAIN TO SHARE PDF"
+                : "SHARE ON WHATSAPP";
+
+        }
+
+        return;
+    }
+
+    // DESKTOP FALLBACK: download the PDF and open WhatsApp with the message
+
+    // Open window immediately to avoid popup blocking
     const whatsappWindow = window.open("about:blank", "_blank");
 
     button.disabled = true;
@@ -647,28 +740,12 @@ async function shareWhatsApp() {
 
     try {
 
-        // Generate ticket PDF
         const pdf = await createTicketPDF();
 
-        const fileName = "Gowrinandha_Ticket_{{ booking.pnr }}.pdf";
-
-        // Download PDF automatically
         pdf.save(fileName);
 
-        // WhatsApp message
-        const message =
-            "Gowrinandha Tours & Travels\n\n" +
-            "Your booking ticket is ready.\n\n" +
-            "PNR: {{ booking.pnr }}\n" +
-            "Package: {{ booking.package_name }}\n" +
-            "Package Code: {{ booking.package.package_code|default:'-' }}\n" +
-            "Date: {{ booking.booking_date|date:'d-m-Y' }}\n\n" +
-            "Please find your ticket PDF attached.";
-
-        // Open WhatsApp Web with prepared message
         const whatsappURL =
-            "https://web.whatsapp.com/send?text=" +
-            encodeURIComponent(message);
+            "https://wa.me/?text=" + encodeURIComponent(message);
 
         if (whatsappWindow) {
             whatsappWindow.location.href = whatsappURL;
