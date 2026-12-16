@@ -8,6 +8,7 @@ from .models import (
     Payment,
     Package,
     PACKAGE_CATEGORY_PREFIX,
+    TourOrder,
 )
 
 
@@ -335,3 +336,54 @@ class PackageForm(forms.ModelForm):
                     )
 
         return cleaned_data
+
+class TourOrderForm(forms.ModelForm):
+
+    class Meta:
+        model = TourOrder
+
+        fields = [
+            'order_number',
+            'order_date',
+            'customer_details',
+            'phone',
+            'journey_date',
+            'journey_time',
+            'from_location',
+            'to_location',
+            'completing_date',
+            'completing_time',
+            'passengers',
+            'fixed_rent',
+            'permit_charge',
+            'advance',
+            'balance',
+        ]
+
+        widgets = {
+
+            'order_date': forms.DateInput(
+                attrs={'type': 'date'}
+            ),
+
+            'journey_date': forms.DateInput(
+                attrs={'type': 'date'}
+            ),
+
+            'journey_time': forms.TimeInput(
+                attrs={'type': 'time'}
+            ),
+
+            'completing_date': forms.DateInput(
+                attrs={'type': 'date'}
+            ),
+
+            'completing_time': forms.TimeInput(
+                attrs={'type': 'time'}
+            ),
+
+            'customer_details': forms.Textarea(
+                attrs={'rows': 3}
+            ),
+        }
+
