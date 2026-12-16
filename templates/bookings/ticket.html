@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gowrinanda Tours & Travels Ticket</title>
+<title>Gowrinandha Tours & Travels Ticket</title>
 
 <style>
 * {
@@ -252,12 +252,12 @@ th {
     <!-- COMPANY LOGO -->
 
     <div class="logo">
-        <h1>GOWRINANDA</h1>
+        <h1>GOWRINANDHA</h1>
         <h2>TOURS | TRAVELS</h2>
     </div>
 
     <div class="company">
-        Gowrinanda Tours & Travels, Muthuvara, Thrissur, Kerala 680553, India
+        Gowrinandha Tours & Travels, Muthuvara, Thrissur, Kerala 680553, India
         <br>
         gourinandatravels@gmail.com
         <br>
@@ -270,7 +270,7 @@ th {
         <tr>
             <td>
                 <b>RESERVATION MESSAGE : </b>
-                Thank you for using Gowrinanda Travels reservation facility.
+                Thank you for using Gowrinandha Travels reservation facility.
             </td>
 
             <td class="center">
@@ -442,9 +442,9 @@ th {
 
         <p>4) If the passenger fails to join before the tour departure time as per the itinerary, there will be no refund option available to the passenger.</p>
 
-        <p>5) Gowrinanda Travels shall not in any way be responsible for any loss or theft of goods & valuables of the tourist en-route.</p>
+        <p>5) Gowrinandha Travels shall not in any way be responsible for any loss or theft of goods & valuables of the tourist en-route.</p>
 
-        <p>6) Gowrinanda Travels shall not be responsible in any manner whatsoever for any delay or inconvenience to the passengers during the journey, either due to the breaking down of the vehicle or due to any other cause/unforeseen circumstances beyond the control of Saarathi Travels.</p>
+        <p>6) Gowrinandha Travels shall not be responsible in any manner whatsoever for any delay or inconvenience to the passengers during the journey, either due to the breaking down of the vehicle or due to any other cause/unforeseen circumstances beyond the control of Saarathi Travels.</p>
 
         <p>7) Children below the age of 2 years will be allowed to travel free of cost. Children between the age of 2 to 11 years will be allowed a 25% discount except on international tours. The discount holders will not be entitled to have separate seats in transport and no separate accommodation or Extra bed in package tours.</p>
 
@@ -599,7 +599,7 @@ async function createTicketPDF() {
 // PDF FILE NAME
 
 function getTicketFileName() {
-    return "Gowrinanda_Ticket_{{ booking.pnr|default:'Ticket' }}.pdf";
+    return "Gowrinandha_Ticket_{{ booking.pnr|default:'Ticket' }}.pdf";
 }
 
 
@@ -640,7 +640,7 @@ let pendingShareFile = null;
 
 function getShareMessage() {
     return (
-        "Gowrinanda Tours & Travels\n\n" +
+        "Gowrinandha Tours & Travels\n\n" +
         "Your booking ticket is ready.\n\n" +
         "PNR: {{ booking.pnr }}\n" +
         "Package: {{ booking.package_name }}\n" +
@@ -694,7 +694,7 @@ async function shareWhatsApp() {
 
             await navigator.share({
                 files: [file],
-                title: "Gowrinanda Ticket",
+                title: "Gowrinandha Ticket",
                 text: message
             });
 

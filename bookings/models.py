@@ -433,3 +433,78 @@ class Payment(models.Model):
 
     class Meta:
         ordering = ['-payment_date']
+
+class TourOrder(models.Model):
+
+    # MANUAL ORDER NUMBER
+    order_number = models.CharField(
+        max_length=30,
+        unique=True
+    )
+
+    # CUSTOMER DETAILS
+    order_date = models.DateField()
+
+    customer_details = models.TextField()
+
+    phone = models.CharField(
+        max_length=15
+    )
+
+    # JOURNEY DETAILS
+    journey_date = models.DateField()
+
+    journey_time = models.TimeField()
+
+    from_location = models.CharField(
+        max_length=200
+    )
+
+    to_location = models.CharField(
+        max_length=200
+    )
+
+    completing_date = models.DateField()
+
+    completing_time = models.TimeField()
+
+    passengers = models.PositiveIntegerField()
+
+    # PAYMENT DETAILS - MANUAL ENTRY
+    fixed_rent = models.DecimalField(
+        max_digits=12,
+        decimal_places=2
+    )
+
+    permit_charge = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
+    advance = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
+    balance = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    def __str__(self):
+        return self.order_number
+
+    class Meta:
+        ordering = ['-created_at']
+

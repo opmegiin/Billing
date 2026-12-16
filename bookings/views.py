@@ -860,3 +860,146 @@ def delete_package(request, pk):
         )
 
     return redirect('manage_packages')
+
+
+from .models import TourOrder
+from .forms import TourOrderForm
+
+
+# =================================
+# CREATE NEW ORDER
+# =================================
+
+def create_order(request):
+
+    if request.method == 'POST':
+
+        form = TourOrderForm(request.POST)
+
+        if form.is_valid():
+
+            order = form.save()
+
+            messages.success(
+                request,
+                'Order saved successfully!'
+            )
+
+            return redirect(
+                'order_ticket',
+                pk=order.pk
+            )
+
+    else:
+
+        form = TourOrderForm()
+
+    return render(
+        request,
+        'bookings/order_form.html',
+        {'form': form}
+    )
+
+
+# =================================
+# ORDER LIST
+# =================================
+
+def order_list(request):
+
+    orders = TourOrder.objects.all()
+
+    return render(
+        request,
+        'bookings/order_list.html',
+        {'orders': orders}
+    )
+
+
+# =================================
+# VIEW / PRINT TICKET
+# =================================
+
+def order_ticket(request, pk):
+
+    order = get_object_or_404(
+        TourOrder,
+        pk=pk
+    )
+
+    return render(
+        request,
+        'bookings/order_ticket.html',
+        {'order': order}
+    )
+
+
+# =================================
+# EDIT ORDER
+# =================================
+
+def edit_order(request, pk):
+
+    order = get_object_or_404(
+        TourOrder,
+        pk=pk
+    )
+
+    if request.method == 'POST':
+
+        form = TourOrderForm(
+            request.POST,
+            instance=order
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                'Order updated successfully!'
+            )
+
+            return redirect(
+                'order_ticket',
+                pk=order.pk
+            )
+
+    else:
+
+        form = TourOrderForm(
+            instance=order
+        )
+
+    return render(
+        request,
+        'bookings/order_form.html',
+        {
+            'form': form,
+            'edit_mode': True
+        }
+    )
+
+
+# =================================
+# DELETE ORDER
+# =================================
+
+def delete_order(request, pk):
+
+    order = get_object_or_404(
+        TourOrder,
+        pk=pk
+    )
+
+    if request.method == 'POST':
+
+        order.delete()
+
+        messages.success(
+            request,
+            'Order deleted successfully!'
+        )
+
+    return redirect('order_list')
