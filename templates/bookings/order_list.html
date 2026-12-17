@@ -1,0 +1,528 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gowrinandha - All Orders</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: #172554;
+    margin-bottom: 22px;
+    font-size: 25px;
+}
+
+/* NEW ORDER BUTTON */
+
+.new {
+    display: inline-block;
+    background: #172554;
+    color: white;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.new:hover {
+    background: #1e40af;
+}
+
+/* SEARCH AND SORT */
+
+.filter-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 40px 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box input:focus,
+.filter-section select:focus {
+    border-color: #172554;
+}
+
+.search-box i {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    color: #777;
+}
+
+.filter-section select {
+    padding: 12px;
+    min-width: 170px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    background: white;
+}
+
+.sort-direction {
+    padding: 12px 16px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 13px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: #172554;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #eef2ff;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions a,
+.actions button {
+    padding: 8px 13px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+}
+
+.view {
+    background: #198754;
+}
+
+.edit {
+    background: #0d6efd;
+}
+
+.delete {
+    background: #dc3545;
+}
+
+.view:hover {
+    background: #146c43;
+}
+
+.edit:hover {
+    background: #0b5ed7;
+}
+
+.delete:hover {
+    background: #bb2d3b;
+}
+
+/* RESULT COUNT */
+
+.result-info {
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 14px;
+}
+
+/* BACK BUTTON */
+
+.btn.back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn.back:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+    }
+
+    .filter-section select {
+        width: 100%;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>
+    <i class="fa-solid fa-list"></i>
+    Gowrinandha - All Orders
+</h2>
+
+<a href="{% url 'create_order' %}" class="new">
+    <i class="fa-solid fa-plus"></i>
+    NEW ORDER
+</a>
+
+<!-- SEARCH AND SORT -->
+
+<div class="filter-section">
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search order number, customer, phone..."
+            onkeyup="filterOrders()">
+
+        <i class="fa-solid fa-search"></i>
+    </div>
+
+    <select id="sortSelect" onchange="sortOrders()">
+        <option value="0">Sort by Order Number</option>
+        <option value="1">Sort by Order Date</option>
+        <option value="2">Sort by Customer</option>
+        <option value="3">Sort by Phone</option>
+        <option value="4">Sort by Journey Date</option>
+    </select>
+
+    <button type="button"
+            class="sort-direction"
+            id="sortDirection"
+            onclick="changeDirection()">
+
+        <i class="fa-solid fa-arrow-up-wide-short"></i>
+        Ascending
+
+    </button>
+
+</div>
+
+<div class="result-info" id="resultCount"></div>
+
+<!-- ORDERS TABLE -->
+
+<div class="table-wrapper">
+
+<table id="ordersTable">
+
+<thead>
+<tr>
+    <th>No.</th>
+    <th>Date</th>
+    <th>Customer</th>
+    <th>Phone</th>
+    <th>Journey</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody id="ordersBody">
+
+{% for order in orders %}
+
+<tr>
+
+<td>{{ order.order_number }}</td>
+
+<td data-sort="{{ order.order_date|date:'Y-m-d' }}">
+    {{ order.order_date|date:"d-m-Y" }}
+</td>
+
+<td>{{ order.customer_details|truncatechars:30 }}</td>
+
+<td>{{ order.phone }}</td>
+
+<td data-sort="{{ order.journey_date|date:'Y-m-d' }}">
+    {{ order.journey_date|date:"d-m-Y" }}
+</td>
+
+<td>
+
+<div class="actions">
+
+<a class="view"
+   href="{% url 'order_ticket' order.pk %}">
+    <i class="fa-solid fa-eye"></i> View
+</a>
+
+<a class="edit"
+   href="{% url 'edit_order' order.pk %}">
+    <i class="fa-solid fa-pen"></i> Edit
+</a>
+
+<form method="POST"
+      action="{% url 'delete_order' order.pk %}"
+      onsubmit="return confirm('Are you sure you want to delete this order?');">
+
+    {% csrf_token %}
+
+    <button class="delete" type="submit">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+
+</form>
+
+</div>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr class="empty-row">
+    <td colspan="6" style="text-align:center;">
+        No Orders Found
+    </td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div style="margin-top:25px;">
+
+    <a href="{% url 'dashboard' %}" class="btn back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Dashboard
+    </a>
+
+</div>
+
+</div>
+
+<!-- SEARCH AND SORT JAVASCRIPT -->
+
+<script>
+
+let ascending = true;
+
+function filterOrders() {
+
+    let input = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    let rows = document.querySelectorAll(
+        "#ordersBody tr:not(.empty-row)"
+    );
+
+    let count = 0;
+
+    rows.forEach(function(row) {
+
+        let text = row.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            row.style.display = "";
+            count++;
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("resultCount").innerText =
+        "Showing " + count + " orders";
+
+}
+
+function sortOrders() {
+
+    let table = document.getElementById("ordersTable");
+
+    let tbody = document.getElementById("ordersBody");
+
+    let column = parseInt(
+        document.getElementById("sortSelect").value
+    );
+
+    let rows = Array.from(
+        tbody.querySelectorAll("tr:not(.empty-row)")
+    );
+
+    rows.sort(function(a, b) {
+
+        let cellA = a.cells[column];
+        let cellB = b.cells[column];
+
+        let valueA = cellA.dataset.sort ||
+                     cellA.innerText.trim();
+
+        let valueB = cellB.dataset.sort ||
+                     cellB.innerText.trim();
+
+        let result;
+
+        if (column === 0) {
+
+            let numA = parseInt(valueA) || 0;
+            let numB = parseInt(valueB) || 0;
+
+            result = numA - numB;
+
+        } else if (column === 1 || column === 4) {
+
+            result = valueA.localeCompare(valueB);
+
+        } else {
+
+            result = valueA.localeCompare(
+                valueB,
+                undefined,
+                { numeric: true, sensitivity: "base" }
+            );
+
+        }
+
+        return ascending ? result : -result;
+
+    });
+
+    rows.forEach(function(row) {
+        tbody.appendChild(row);
+    });
+
+    filterOrders();
+
+}
+
+function changeDirection() {
+
+    ascending = !ascending;
+
+    let button = document.getElementById("sortDirection");
+
+    if (ascending) {
+
+        button.innerHTML =
+            '<i class="fa-solid fa-arrow-up-wide-short"></i> Ascending';
+
+    } else {
+
+        button.innerHTML =
+            '<i class="fa-solid fa-arrow-down-short-wide"></i> Descending';
+
+    }
+
+    sortOrders();
+
+}
+
+// INITIAL RESULT COUNT
+
+filterOrders();
+
+</script>
+
+</body>
+</html>

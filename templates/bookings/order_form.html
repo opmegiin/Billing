@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Gowrinanda - Order Form</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #eef0f3;
+    font-family: Arial, sans-serif;
+    background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border: 1px solid #ccc;
+}
+
+.header {
+    text-align: center;
+    color: #172554;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.header p {
+    margin: 5px;
+    line-height: 1.5;
+}
+
+.heading {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.field {
+    border: 1px solid #555;
+    padding: 8px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.payment-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    background: #24566c;
+    color: white;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 4px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cancel {
+    background: #666;
+}
+
+.errorlist {
+    color: red;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .row,
+    .payment-row {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+    <h1>GOWRINANDA</h1>
+
+    <h3>TOURS & TRAVELS</h3>
+
+    <p>
+        Muthuvara, Thrissur,<br>
+        9400906545, 9847482355, 8606861389
+    </p>
+
+</div>
+
+<div class="heading">
+    {% if edit_mode %}
+        EDIT ORDER FORM
+    {% else %}
+        ORDER FORM
+    {% endif %}
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.non_field_errors }}
+
+<div class="row">
+
+    <div class="field">
+        <label>No.</label>
+        {{ form.order_number }}
+        {{ form.order_number.errors }}
+    </div>
+
+    <div class="field">
+        <label>Date</label>
+        {{ form.order_date }}
+        {{ form.order_date.errors }}
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="field full">
+        <label>Name & Address</label>
+        {{ form.customer_details }}
+        {{ form.customer_details.errors }}
+    </div>
+
+    <div class="field full">
+        <label>Phone</label>
+        {{ form.phone }}
+        {{ form.phone.errors }}
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="field">
+        <label>Journey Date</label>
+        {{ form.journey_date }}
+    </div>
+
+    <div class="field">
+        <label>Time</label>
+        {{ form.journey_time }}
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="field">
+        <label>From</label>
+        {{ form.from_location }}
+    </div>
+
+    <div class="field">
+        <label>To</label>
+        {{ form.to_location }}
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="field">
+        <label>Completing Date</label>
+        {{ form.completing_date }}
+    </div>
+
+    <div class="field">
+        <label>Time</label>
+        {{ form.completing_time }}
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="field full">
+        <label>No. of Passengers</label>
+        {{ form.passengers }}
+    </div>
+
+</div>
+
+<div class="payment-row">
+
+    <div class="field">
+        <label>Special Permit Charge</label>
+        {{ form.permit_charge }}
+    </div>
+
+    <div class="field">
+        <label>Advance</label>
+        {{ form.advance }}
+    </div>
+
+    <div class="field">
+        <label>Balance</label>
+        {{ form.balance }}
+    </div>
+
+</div>
+
+<div class="row" style="margin-top:15px;">
+
+    <div class="field full">
+        <label>Fixed Rent</label>
+        {{ form.fixed_rent }}
+    </div>
+
+</div>
+
+<div class="buttons">
+
+    <button type="submit">
+        SAVE ORDER
+    </button>
+
+    <a href="{% url 'order_list' %}">
+        <button type="button" class="cancel">
+            CANCEL
+        </button>
+    </a>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

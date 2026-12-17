@@ -109,4 +109,35 @@ urlpatterns = [
         name='pilgrimage_tours'
     ),
 
+     path(
+        'new-order/',
+        views.create_order,
+        name='create_order'
+    ),
+
+    path(
+        'orders/',
+        views.order_list,
+        name='order_list'
+    ),
+
+    path(
+        'order-ticket/<int:pk>/',
+        views.order_ticket,
+        name='order_ticket'
+    ),
+
+    path(
+        'edit-order/<int:pk>/',
+        views.edit_order,
+        name='edit_order'
+    ),
+
+    path(
+        'delete-order/<int:pk>/',
+        views.delete_order,
+        name='delete_order'
+    ),
+
+
 ]

@@ -1,0 +1,685 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gowrinandha Tours & Travels - Order</title>
+
+<!-- Malayalam Font -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- PDF Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #eee;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 25px;
+    background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* MAIN ORDER */
+
+.ticket {
+    background: #fff;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 25px 30px;
+    border: 1px solid #777;
+    color: #222;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    color:#172554;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin: 0;
+    font-weight: 900;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.header p {
+    margin: 4px;
+    line-height: 1.35;
+    font-size: 13px;
+}
+
+.title {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+/* ROWS */
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 6px;
+}
+
+.box {
+    border: 1px solid #555;
+    min-height: 34px;
+    padding: 7px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.customer {
+    min-height: 70px;
+}
+
+/* PAYMENT */
+
+.payment {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 7px;
+}
+
+.payment .box {
+    min-height: 42px;
+}
+
+/* TERMS */
+
+.terms-title {
+    text-align: center;
+    font-weight: bold;
+    text-decoration: underline;
+    margin: 12px 0 8px;
+    font-size: 15px;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+}
+
+.terms {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 9px;
+    line-height: 1.4;
+    text-align: justify;
+
+    /* Two columns to fit all conditions */
+    column-count: 2;
+    column-gap: 18px;
+    column-rule: 1px solid #ddd;
+}
+
+.terms p {
+    margin: 0 0 5px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.signature {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.signature p {
+    margin: 4px 0;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 12px;
+    color:#172554;
+    font-weight: bold;
+}
+
+.footer p {
+    border: 1px solid #555;
+    padding: 7px;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 11px;
+    margin: 0 0 7px;
+}
+
+.footer h3 {
+    margin: 5px 0;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.footer small {
+    font-size: 10px;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px auto;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    padding: 12px 24px;
+    border: none;
+    background:orangered;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.actions .pdf-btn {
+    background:red;
+}
+
+.actions .back-btn {
+    background:forestgreen;
+}
+
+.actions button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .ticket {
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .header h3 {
+        font-size: 16px;
+    }
+
+    .box {
+        font-size: 11px;
+        padding: 6px;
+    }
+
+    .terms {
+        font-size: 9px;
+        column-gap: 10px;
+    }
+
+    .footer p {
+        font-size: 10px;
+    }
+
+}
+
+/* PRINT - ONE A4 SHEET */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 5mm;
+    }
+
+    html, body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+    }
+
+    .ticket {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 8px;
+        border: none;
+        box-shadow: none;
+    }
+
+    .actions {
+        display: none !important;
+    }
+
+    .terms {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .box {
+        break-inside: avoid;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ORDER CONTENT -->
+
+<div class="ticket" id="orderContent">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>GOWRINANDHA</h1>
+
+        <h3>TOURS & TRAVELS</h3>
+
+        <p>
+            Muthuvara, Thrissur,<br>
+            9400906545, 9847482355, 8606861389
+        </p>
+
+    </div>
+
+    <div class="title">
+        ORDER FORM
+    </div>
+
+    <!-- ORDER NUMBER -->
+
+    <div class="row">
+
+        <div class="box">
+            No: {{ order.order_number }}
+        </div>
+
+        <div class="box">
+            Date: {{ order.order_date|date:"d-m-Y" }}
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER -->
+
+    <div class="row">
+
+        <div class="box customer full">
+
+            Name & Address:<br><br>
+
+            {{ order.customer_details|linebreaksbr }}
+
+            <br><br>
+
+            Ph: {{ order.phone }}
+
+        </div>
+
+    </div>
+
+    <!-- JOURNEY -->
+
+    <div class="row">
+
+        <div class="box">
+            Date: {{ order.journey_date|date:"d-m-Y" }}
+        </div>
+
+        <div class="box">
+            Time: {{ order.journey_time|time:"h:i A" }}
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="box">
+            From: {{ order.from_location }}
+        </div>
+
+        <div class="box">
+            To: {{ order.to_location }}
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="box">
+            No. of Passengers: {{ order.passengers }}
+        </div>
+
+        <div class="box">
+            Completing Date:
+            {{ order.completing_date|date:"d-m-Y" }}
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="box">
+            Completing Time:
+            {{ order.completing_time|time:"h:i A" }}
+        </div>
+
+        <div class="box">
+            Fixed Rent: ₹ {{ order.fixed_rent }}
+        </div>
+
+    </div>
+
+    <!-- PAYMENT -->
+
+    <div class="payment">
+
+        <div class="box">
+            Special Permit Charge:<br>
+            ₹ {{ order.permit_charge }}
+        </div>
+
+        <div class="box">
+            Advance:<br>
+            ₹ {{ order.advance }}
+        </div>
+
+        <div class="box">
+            Balance:<br>
+            ₹ {{ order.balance }}
+        </div>
+
+    </div>
+
+    <!-- CONDITIONS -->
+
+    <div class="terms-title">
+        നിബന്ധനകൾ
+    </div>
+
+    <div class="terms">
+
+        <p>1. ഗവൺമെന്റ് നിയമങ്ങൾക്ക് മാറ്റമുണ്ടായാൽ മാറ്റങ്ങൾക്ക് വിധേയമായി പ്രവർത്തിക്കുന്നതായിരിക്കും.</p>
+
+        <p>2. അയൽ സംസ്ഥാനങ്ങളിൽ ടാക്സ് അടക്കേണ്ടി വന്നാൽ ബുക്ക് ചെയ്ത ആൾ പൈസ അടക്കേണ്ടതാകുന്നു.</p>
+
+        <p>3. വാഹനം ബുക്ക് ചെയ്തതിനുശേഷം ഡീസൽ, ടാക്സ് എന്നിവയിൽ വർദ്ധനവുണ്ടായാൽ അതിനനുസരിച്ച് ചാർജ്ജ് വർദ്ധിപ്പിച്ചു തരേണ്ടതാകുന്നു.</p>
+
+        <p>4. യാത്ര പുറപ്പെടുന്നതിന് 24 മണിക്കൂർ മുമ്പ് മുഴുവൻ സംഖ്യയും ഓഫീസിൽ അടച്ച് രശീതി വാങ്ങേണ്ടതാകുന്നു.</p>
+
+        <p>5. വാഹനത്തിനകത്ത് പാർട്ടിയിലുള്ളവർ എന്തു നഷ്ടം വരുത്തിയാലും ആ നഷ്ടത്തിന് വാഹനം ബുക്ക് ചെയ്യുന്ന ആൾ ഉത്തരവാദിയായിരിക്കും.</p>
+
+        <p>6. ബുക്ക് ചെയ്ത വ്യക്തി ഏതെങ്കിലും കാരണവശാൽ വാടക റദ്ദു ചെയ്താൽ കമ്പനിക്ക് മതിയായ നഷ്ടം തരേണ്ടതാകുന്നു.</p>
+
+        <p>7. വാഹനത്തിന് അപ്രതീക്ഷിതമായി കേടുപാടുകളോ യാത്ര ചെയ്യാൻ പറ്റാത്ത ചുറ്റുപാടുകളോ ഉണ്ടാകുകയാണെങ്കിൽ അഡ്വാൻസ് മടക്കിക്കൊടുത്ത് യാത്ര റദ്ദാക്കുവാൻ കമ്പനിക്ക് അധികാരമുള്ളതാകുന്നു.</p>
+
+        <p>8. ഓർഡർ ഫോമിൽ പറയുന്ന സ്ഥലങ്ങളിൽ ബസ് യാത്രാ സൗകര്യമുള്ളിടത്തു മാത്രമേ ബസ് വരികയുള്ളൂ.</p>
+
+        <p>9. ഏതെങ്കിലും കാരണവശാൽ വാഹനത്തിന് തകരാറു സംഭവിച്ചാൽ വാടകയിൽ ഒരു ഇളവും ചെയ്തു തരുന്നതല്ല.</p>
+
+        <p>10. ബസ്സിന്റെ ക്യാബിനകത്തേക്ക് യാത്രക്കാർക്ക് പ്രവേശനമില്ല.</p>
+
+        <p>11. ബസ് ഒഴിവാക്കി തരേണ്ട സമയം കഴിഞ്ഞ് അധികമായി വരുന്ന സമയത്തിന് ചാർജ്ജ് ഈടാക്കുന്നതാണ്.</p>
+
+        <p>12. വാഹനത്തിന്റെ വാടക ഒഴിച്ച് വഴിയിൽ വരുന്ന എല്ലാ ചെലവുകളും (പോലീസ്, ചെക്ക് പോസ്റ്റ്, പാർക്കിംഗ് ഫീസ്, ടോൾ, മറ്റു സംസ്ഥാനങ്ങളിലെ ടാക്സ് മുതലായവ) ബുക്ക് ചെയ്ത വ്യക്തി വഹിക്കേണ്ടതാകുന്നു.</p>
+
+        <p>13. വിവാഹ പാർട്ടിയാണെങ്കിൽ പാർട്ടി പുറപ്പെടുന്ന സമയത്ത് പാർട്ടിയെ കൊണ്ടുവിട്ടശേഷം എടുക്കേണ്ട സമയത്തും മാത്രമേ വണ്ടി അവിടെ ഉണ്ടാവുകയുള്ളൂ. അതിനിടയിൽ വരുന്ന സമയം വണ്ടി കാത്തുനിൽക്കുന്നതല്ല.</p>
+
+        <p>14. ഓർഡർ ഫോമിൽ പറഞ്ഞ സമയത്ത് വാഹനത്തിൽ പാർട്ടി കയറിയിട്ടില്ലെങ്കിൽ വണ്ടി കൊണ്ടുപോരുവാൻ ഉടമസ്ഥന് അധികാരമുള്ളതാകുന്നു.</p>
+
+        <p>15. കേന്ദ്ര സംസ്ഥാന ഗവൺമെന്റുകൾ നിരോധിച്ചിട്ടുള്ള സാധനങ്ങൾ വണ്ടിയിൽ കൊണ്ടുപോകാൻ പാടില്ലാത്തതും അതിനെതിരായി പ്രവർത്തിച്ച് അധികാരികൾ പിടിച്ചെടുത്താൽ അതിന്റെ പൂർണ്ണ ഉത്തരവാദിത്വം ബുക്ക് ചെയ്ത ആൾക്കുള്ളതാകുന്നു.</p>
+
+        <p>16. സംസ്ഥാനത്തിനു പുറത്തുപോകുന്ന യാത്രയാണെങ്കിൽ പത്തു ദിവസം മുമ്പ് യാത്രക്കാരുടെ മുഴുവൻ പേരും, വയസ്സും, ടീം ലീഡറുടെ മുഴുവൻ അഡ്രസ്സും ഓഫീസിൽ എത്തിക്കേണ്ടതാകുന്നു.</p>
+
+        <p>17. അഡ്വാൻസ് സംഖ്യയിലേക്ക് ................ രൂപ കൂടി ................ തീയതിക്കകം നൽകാത്ത പക്ഷം യാത്ര റദ്ദാക്കുവാൻ ഉടമസ്ഥന് അധികാരമുള്ളതാകുന്നു.</p>
+
+        <p>18. ഓർഡർ ഫോമിൽ പറയുന്ന നിബന്ധനകൾ പൂർണ്ണമായും സമ്മതിച്ച് താഴെ ഒപ്പു വെക്കുന്നു.</p>
+
+    </div>
+
+    <!-- SIGNATURE -->
+
+    <div class="signature">
+
+        <p>
+            ബുക്ക് ചെയ്ത വ്യക്തിയുടെ പേരും ഒപ്പും:
+            ........................................
+        </p>
+
+        <p>
+            യാത്ര പുറപ്പെടുന്ന കി.മീ. റീഡിംഗ്:
+            ........................................
+        </p>
+
+        <p>
+            യാത്ര അവസാനിപ്പിച്ച കി.മീ. റീഡിംഗ്:
+            ........................................
+        </p>
+
+        <p>
+            യാത്രക്കുവേണ്ടി ആകെ ഓടിയ കി.മീ. റീഡിംഗ്:
+            ........................................
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <p>
+            വിവാഹം, വിനോദ യാത്രകൾ, തീർത്ഥ യാത്രകൾ,
+            ടൂർ പാക്കേജുകൾക്കും ടൂറിസ്റ്റ് ബസ്സുകൾക്കും
+            ടൂറിസ്റ്റ് വാനുകൾക്കും സമീപിക്കുക
+        </p>
+
+        <h3>24 HOURS SERVICE</h3>
+
+        <small>
+            For GOWRINANDHA TOURS & TRAVELS
+        </small>
+
+    </div>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="actions">
+
+    <button type="button" onclick="printOrder()">
+        PRINT ORDER
+    </button>
+
+    <button type="button" class="pdf-btn" id="pdfButton" onclick="savePDF()">
+        SAVE AS PDF
+    </button>
+
+    <button type="button" class="back-btn" >
+    <a href="{% url 'order_list' %}" style="text-decoration: none;color: white;">
+    BACK
+    </a>
+    </button>
+    
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* PRINT ONE A4 PAGE */
+
+function printOrder() {
+
+    const ticket = document.getElementById("orderContent");
+
+    // Fit the order content into printable A4 area.
+    const oldZoom = ticket.style.zoom;
+
+    const availableHeight = 1040;
+    const availableWidth = 718;
+
+    const contentHeight = ticket.scrollHeight;
+    const contentWidth = ticket.scrollWidth;
+
+    const scale = Math.min(
+        1,
+        availableHeight / contentHeight,
+        availableWidth / contentWidth
+    );
+
+    ticket.style.zoom = scale;
+
+    window.onafterprint = function() {
+        ticket.style.zoom = oldZoom;
+        window.onafterprint = null;
+    };
+
+    window.print();
+
+}
+
+
+/* DIRECT PDF DOWNLOAD - NO PRINT REVIEW */
+
+async function savePDF() {
+
+    const button = document.getElementById("pdfButton");
+    const ticket = document.getElementById("orderContent");
+
+    const oldText = button.innerText;
+
+    try {
+
+        button.disabled = true;
+        button.innerText = "GENERATING PDF...";
+
+        // Wait for Malayalam fonts to load.
+        if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+        }
+
+        // Capture the order form.
+        const canvas = await html2canvas(ticket, {
+
+            scale: 2,
+
+            useCORS: true,
+
+            backgroundColor: "#ffffff",
+
+            logging: false,
+
+            windowWidth: ticket.scrollWidth
+
+        });
+
+        // Convert to image.
+        const imageData = canvas.toDataURL("image/jpeg", 0.95);
+
+        // Create A4 PDF.
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF({
+
+            orientation: "portrait",
+
+            unit: "mm",
+
+            format: "a4",
+
+            compress: true
+
+        });
+
+        const pageWidth = 210;
+        const pageHeight = 297;
+
+        // Fit complete content into ONE A4 page.
+        const scale = Math.min(
+            pageWidth / canvas.width,
+            pageHeight / canvas.height
+        );
+
+        const imageWidth = canvas.width * scale;
+        const imageHeight = canvas.height * scale;
+
+        const x = (pageWidth - imageWidth) / 2;
+        const y = (pageHeight - imageHeight) / 2;
+
+        pdf.addImage(
+            imageData,
+            "JPEG",
+            x,
+            y,
+            imageWidth,
+            imageHeight
+        );
+
+        // Download PDF directly.
+        pdf.save(
+            "Gowrinanda_Bus_Booking_{{ order.order_number }}.pdf"
+        );
+
+    }
+
+    catch (error) {
+
+        console.error("PDF Error:", error);
+
+        alert("PDF generate cheyyan kazhinjilla. Please try again.");
+
+    }
+
+    finally {
+
+        button.disabled = false;
+        button.innerText = oldText;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

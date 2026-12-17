@@ -1,11 +1,11 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Bookings - Saarathi</title>
+
+    <title>All Bookings - Gowrinandha</title>
 
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -19,13 +19,12 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            padding: 30px;
-            background:url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
+            background: url("https://www.bsr.org/images/heroes/bsr-travel-hero..jpg");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
+            padding: 30px;
         }
 
         .container {
@@ -59,6 +58,79 @@
             border-radius: 6px;
         }
 
+        /* SEARCH AND SORT */
+
+        .filter-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            padding: 18px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 12px 12px 38px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box input:focus,
+        .filter-section select:focus {
+            border-color: #172554;
+        }
+
+        .filter-section select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+            min-width: 160px;
+        }
+
+        .reset-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .reset-btn:hover {
+            background: #b91c1c;
+        }
+
+        .result-count {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* TABLE */
+
         .table-wrapper {
             overflow-x: auto;
         }
@@ -74,6 +146,7 @@
             color: white;
             padding: 15px;
             text-align: left;
+            white-space: nowrap;
         }
 
         td {
@@ -93,12 +166,51 @@
             text-decoration: none;
             border-radius: 5px;
             font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .view-btn:hover {
+            background: #15803d;
         }
 
         .empty {
             text-align: center;
             padding: 25px;
+            color: #64748b;
         }
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .filter-section select {
+                width: 100%;
+            }
+
+            .back-btn {
+                text-align: center;
+            }
+        }
+
     </style>
 </head>
 
@@ -106,7 +218,10 @@
 
 <div class="container">
 
+    <!-- TOP BAR -->
+
     <div class="topbar">
+
         <h1>
             <i class="fa-solid fa-ticket"></i>
             All Bookings
@@ -116,11 +231,79 @@
             <i class="fa-solid fa-arrow-left"></i>
             Back to Dashboard
         </a>
+
     </div>
 
+
+    <!-- SEARCH AND SORT -->
+
+    <div class="filter-section">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search Receipt No, PNR, Package, Boarding..."
+                onkeyup="filterBookings()"
+            >
+
+        </div>
+
+
+        <select id="sortBy" onchange="filterBookings()">
+
+            <option value="">Sort By</option>
+
+            <option value="0">Receipt No</option>
+
+            <option value="1">PNR</option>
+
+            <option value="2">Package Name</option>
+
+            <option value="3">Boarding</option>
+
+            <option value="4">Journey Date</option>
+
+            <option value="5">Passengers</option>
+
+            <option value="6">Amount</option>
+
+        </select>
+
+
+        <select id="sortOrder" onchange="filterBookings()">
+
+            <option value="asc">Ascending ↑</option>
+
+            <option value="desc">Descending ↓</option>
+
+        </select>
+
+
+        <button class="reset-btn" onclick="resetFilters()">
+
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset
+
+        </button>
+
+    </div>
+
+
+    <div class="result-count" id="resultCount"></div>
+
+
+    <!-- BOOKINGS TABLE -->
+
     <div class="table-wrapper">
-        <table>
+
+        <table id="bookingTable">
+
             <thead>
+
                 <tr>
                     <th>Receipt No</th>
                     <th>PNR</th>
@@ -131,40 +314,220 @@
                     <th>Amount</th>
                     <th>Action</th>
                 </tr>
+
             </thead>
 
-            <tbody>
+
+            <tbody id="bookingBody">
+
                 {% for booking in bookings %}
+
                 <tr>
-                    <td>{{ booking.receipt_no }}</td>
-                    <td>{{ booking.pnr }}</td>
-                    <td>{{ booking.package_name }}</td>
-                    <td>{{ booking.boarding }}</td>
-                    <td>{{ booking.boarding_date|date:"d-m-Y" }}</td>
+
+                    <td>{{ booking.receipt_no|default_if_none:"" }}</td>
+
+                    <td>{{ booking.pnr|default_if_none:"" }}</td>
+
+                    <td>{{ booking.package_name|default_if_none:"" }}</td>
+
+                    <td>{{ booking.boarding|default_if_none:"" }}</td>
+
+                    <td data-date="{{ booking.boarding_date|date:'Y-m-d' }}">
+                        {{ booking.boarding_date|date:"d-m-Y" }}
+                    </td>
+
                     <td>{{ booking.total_passengers }}</td>
-                    <td>₹{{ booking.total|floatformat:2 }}</td>
+
+                    <td data-amount="{{ booking.total|default_if_none:0 }}">
+                        ₹{{ booking.total|default_if_none:0|floatformat:2 }}
+                    </td>
 
                     <td>
+
                         <a href="{% url 'ticket' booking.pk %}"
                            class="view-btn">
+
                             <i class="fa-solid fa-eye"></i>
                             View
+
                         </a>
+
                     </td>
+
                 </tr>
 
                 {% empty %}
-                <tr>
+
+                <tr class="empty-row">
+
                     <td colspan="8" class="empty">
                         No bookings available.
                     </td>
+
                 </tr>
+
                 {% endfor %}
+
             </tbody>
+
         </table>
+
     </div>
 
 </div>
+
+
+<!-- SEARCH AND SORT JAVASCRIPT -->
+
+<script>
+
+function filterBookings() {
+
+    const searchInput = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const sortBy = document
+        .getElementById("sortBy")
+        .value;
+
+    const sortOrder = document
+        .getElementById("sortOrder")
+        .value;
+
+    const tbody = document.getElementById("bookingBody");
+
+    const rows = Array.from(
+        tbody.querySelectorAll("tr:not(.empty-row)")
+    );
+
+    // SEARCH
+
+    let filteredRows = rows.filter(row => {
+
+        const text = row.innerText.toLowerCase();
+
+        return text.includes(searchInput);
+
+    });
+
+
+    // SORT
+
+    if (sortBy !== "") {
+
+        filteredRows.sort((a, b) => {
+
+            let valueA;
+            let valueB;
+
+            if (sortBy === "4") {
+
+                valueA = a.cells[4].dataset.date || "";
+                valueB = b.cells[4].dataset.date || "";
+
+            }
+
+            else if (sortBy === "6") {
+
+                valueA = parseFloat(
+                    a.cells[6].dataset.amount || 0
+                );
+
+                valueB = parseFloat(
+                    b.cells[6].dataset.amount || 0
+                );
+
+            }
+
+            else if (sortBy === "5") {
+
+                valueA = parseFloat(a.cells[5].innerText) || 0;
+                valueB = parseFloat(b.cells[5].innerText) || 0;
+
+            }
+
+            else {
+
+                valueA = a.cells[sortBy].innerText.trim().toLowerCase();
+                valueB = b.cells[sortBy].innerText.trim().toLowerCase();
+
+            }
+
+            if (typeof valueA === "number") {
+
+                return sortOrder === "asc"
+                    ? valueA - valueB
+                    : valueB - valueA;
+
+            }
+
+            return sortOrder === "asc"
+                ? valueA.localeCompare(valueB, undefined, {numeric: true})
+                : valueB.localeCompare(valueA, undefined, {numeric: true});
+
+        });
+
+    }
+
+
+    // UPDATE TABLE
+
+    tbody.innerHTML = "";
+
+    filteredRows.forEach(row => {
+
+        tbody.appendChild(row);
+
+    });
+
+
+    // NO RESULTS
+
+    if (filteredRows.length === 0) {
+
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td colspan="8" class="empty">
+                No matching bookings found.
+            </td>
+        `;
+
+        tbody.appendChild(tr);
+
+    }
+
+
+    // RESULT COUNT
+
+    document.getElementById("resultCount").innerText =
+        "Showing " + filteredRows.length + " of " + rows.length + " bookings";
+
+}
+
+
+// RESET
+
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("sortBy").value = "";
+
+    document.getElementById("sortOrder").value = "asc";
+
+    filterBookings();
+
+}
+
+
+// INITIAL LOAD
+
+filterBookings();
+
+</script>
 
 </body>
 </html>
